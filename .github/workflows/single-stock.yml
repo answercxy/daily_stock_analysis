@@ -54,6 +54,8 @@ jobs:
           # 行情数据源
           TUSHARE_TOKEN: ${{ secrets.TUSHARE_TOKEN }}
           MX_APIKEY: ${{ secrets.MX_APIKEY }}
+          # 基本面阶段总预算（默认 8s，资金流排在最后常被前面的查询耗尽预算）
+          FUNDAMENTAL_STAGE_TIMEOUT_SECONDS: ${{ vars.FUNDAMENTAL_STAGE_TIMEOUT_SECONDS || '20' }}
           LONGBRIDGE_OAUTH_CLIENT_ID: ${{ vars.LONGBRIDGE_OAUTH_CLIENT_ID || secrets.LONGBRIDGE_OAUTH_CLIENT_ID }}
           LONGBRIDGE_OAUTH_TOKEN_CACHE_B64: ${{ secrets.LONGBRIDGE_OAUTH_TOKEN_CACHE_B64 }}
 
