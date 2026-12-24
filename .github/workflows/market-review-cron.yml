@@ -1,8 +1,11 @@
 ﻿name: 大盘复盘（定时）
 
 on:
-  schedule:
-    - cron: '5 10 * * 1-5'   # 周一到五，UTC 10:05 = 北京时间 18:05
+  # schedule 已禁用：GitHub 定时延迟严重（计划 18:05 实际凌晨 1 点才跑），
+  # 现改为本机 Windows 计划任务每天 18:05 触发（C:\Users\zj\stock-trigger\）。
+  # 如需恢复 GitHub 自带定时，取消下面两行注释即可。
+  # schedule:
+  #   - cron: '5 10 * * 1-5'   # 周一到五，UTC 10:05 = 北京时间 18:05
   workflow_dispatch:
 
 concurrency:
