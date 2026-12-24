@@ -1,4 +1,4 @@
-name: 单股分析
+﻿name: 单股分析
 
 on:
   # 手动触发：在 GitHub 页面填入股票代码即可，例如 600519 或 hk00700,AAPL
@@ -47,6 +47,10 @@ jobs:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           OPENAI_BASE_URL: ${{ vars.OPENAI_BASE_URL || secrets.OPENAI_BASE_URL }}
           OPENAI_MODEL: ${{ vars.OPENAI_MODEL || secrets.OPENAI_MODEL }}
+          # 关闭深度思考，避免 mimo 思考耗尽输出配额后返回空响应
+          LITELLM_CONFIG: ${{ vars.LITELLM_CONFIG || 'litellm_config.yaml' }}
+          LITELLM_MODEL: ${{ vars.LITELLM_MODEL || secrets.LITELLM_MODEL }}
+          LITELLM_FALLBACK_MODELS: ${{ vars.LITELLM_FALLBACK_MODELS || 'openai/mimo-v2.6-flash' }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
@@ -101,3 +105,4 @@ jobs:
             reports/
             logs/
           retention-days: 30
+
