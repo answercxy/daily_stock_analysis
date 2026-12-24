@@ -1,0 +1,13 @@
+model_list:
+  - model_name: openai/mimo-v2.6-pro
+    litellm_params:
+      model: openai/mimo-v2.6-pro
+      api_base: os.environ/OPENAI_BASE_URL
+      api_key: os.environ/OPENAI_API_KEY
+      reasoning_effort: low
+  - model_name: openai/mimo-v2.6-flash
+    litellm_params:
+      model: openai/mimo-v2.6-flash
+      api_base: os.environ/OPENAI_BASE_URL
+      api_key: os.environ/OPENAI_API_KEY
+      reasoning_effort: low
