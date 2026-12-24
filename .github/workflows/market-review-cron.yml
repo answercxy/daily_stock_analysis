@@ -1,4 +1,4 @@
-name: 大盘复盘（定时）
+﻿name: 大盘复盘（定时）
 
 on:
   schedule:
@@ -37,6 +37,10 @@ jobs:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           OPENAI_BASE_URL: ${{ vars.OPENAI_BASE_URL || secrets.OPENAI_BASE_URL }}
           OPENAI_MODEL: ${{ vars.OPENAI_MODEL || secrets.OPENAI_MODEL }}
+          # 关闭深度思考，避免 mimo 思考耗尽输出配额后返回空响应
+          LITELLM_CONFIG: ${{ vars.LITELLM_CONFIG || 'litellm_config.yaml' }}
+          LITELLM_MODEL: ${{ vars.LITELLM_MODEL || secrets.LITELLM_MODEL }}
+          LITELLM_FALLBACK_MODELS: ${{ vars.LITELLM_FALLBACK_MODELS || 'openai/mimo-v2.6-flash' }}
           TUSHARE_TOKEN: ${{ secrets.TUSHARE_TOKEN }}
           MX_APIKEY: ${{ secrets.MX_APIKEY }}
           ANSPIRE_API_KEYS: ${{ secrets.ANSPIRE_API_KEYS }}
@@ -58,3 +62,4 @@ jobs:
             reports/
             logs/
           retention-days: 30
+
